@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pro Nordic Städ AB – Professionell Städning i Stockholm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700;900&family=Catamaran:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:   '#001F62',
+            cream:  '#F9E8C6',
+            red:    '#F8043A',
+            green:  '#00B163',
+            teal:   '#00A8C2',
+            lightblue: '#E9EEF8',
+            mint:   '#F0F5F5',
+            gray:   '#DDDDDD',
+            dark:   '#0F1E30',
+          },
+          fontFamily: {
+            display: ['"Alegreya Sans"', 'sans-serif'],
+            body:    ['Catamaran', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --primary: #001F62;
+      --secondary: #F9E8C6;
+      --text: #0F1E30;
+      --accent: #F8043A;
+      --green: #00B163;
+      --teal: #00A8C2;
+      --lightblue: #E9EEF8;
+      --white: #FFFFFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Catamaran', sans-serif;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E9EEF8 100%);
+      color: #0F1E30;
+      margin: 0;
+      padding: 0;
+    }
+    h1, h2, h3, h4, h5 {
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 900;
+    }
+
+    /* NAV */
+    nav { background: #001F62; }
+    .nav-link {
+      color: #fff;
+      font-family: 'Catamaran', sans-serif;
+      font-weight: 600;
+      font-size: .95rem;
+      text-decoration: none;
+      padding: .4rem .8rem;
+      border-radius: 6px;
+      transition: background .15s, color .15s;
+    }
+    .nav-link:hover { background: rgba(255,255,255,.12); }
+    .btn-red {
+      background: #F8043A;
+      color: #fff;
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: .55rem 1.4rem;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .2s, box-shadow .2s, filter .15s;
+      box-shadow: 0 4px 16px rgba(248,4,58,.35);
+      letter-spacing: .01em;
+    }
+    .btn-red:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 8px 24px rgba(248,4,58,.45); }
+    .btn-red:active { transform: translateY(0) scale(.97); }
+
+    /* HERO */
+    .hero {
+      background: #001F62 url('Background picture.jpg') center center / cover no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(0, 31, 98, 0.72);
+      pointer-events: none;
+    }
+    .hero-title {
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5.5vw, 3.75rem);
+      line-height: 1em;
+      color: #fff;
+    }
+    .hero-title span { color: #F9E8C6; }
+    .btn-cream {
+      background: #F9E8C6;
+      color: #001F62;
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: .7rem 1.8rem;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(249,232,198,.25);
+    }
+    .btn-cream:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,232,198,.45); }
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: .65rem 1.8rem;
+      border-radius: 9999px;
+      border: 2px solid rgba(255,255,255,.5);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background .15s, border-color .15s, transform .2s;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,.1); border-color: #fff; transform: translateY(-2px); }
+
+    /* TRUST STRIP */
+    .trust-strip { background: #fff; }
+    .trust-icon { width: 44px; height: 44px; }
+
+    /* SERVICE CARDS — FeaturedSpotlight style */
+    .service-card {
+      display: block;
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* Label row: animated line + title */
+    .service-card-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .service-card-line {
+      height: 2px;
+      width: 28px;
+      background: #001F62;
+      transition: width 0.6s cubic-bezier(0.16,1,0.3,1);
+      flex-shrink: 0;
+    }
+    .service-card:hover .service-card-line {
+      width: 48px;
+    }
+    .service-card h3 {
+      font-weight: 800;
+      color: #001F62;
+      font-size: 1.2rem;
+      font-family: 'Alegreya Sans', sans-serif;
+      letter-spacing: 0.02em;
+      transition: transform 0.6s cubic-bezier(0.16,1,0.3,1),
+                  letter-spacing 0.6s cubic-bezier(0.16,1,0.3,1);
+      margin: 0;
+    }
+    .service-card:hover h3 {
+      transform: translateY(-2px);
+      letter-spacing: 0.04em;
+    }
+
+    /* Image wrapper with frame + corner accents */
+    .service-card-img-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.85rem;
+    }
+    /* Frame outline */
+    .service-card-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border: 1.5px solid transparent;
+      border-radius: 1.1rem;
+      z-index: 2;
+      transition: border-color 0.6s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.6s cubic-bezier(0.16,1,0.3,1);
+      pointer-events: none;
+    }
+    .service-card:hover .service-card-img-wrap::before {
+      border-color: rgba(0,31,98,0.18);
+      transform: scale(1.01);
+    }
+    /* Gradient overlay */
+    .service-card-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.15) 0%, transparent 60%);
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1);
+      border-radius: 0.85rem;
+    }
+    .service-card:hover .service-card-img-wrap::after {
+      opacity: 1;
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      border-radius: 0.85rem;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 0.9s cubic-bezier(0.16,1,0.3,1),
+                  box-shadow 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    .service-card:hover img {
+      transform: scale(1.04);
+      box-shadow: 0 20px 56px rgba(0,31,98,0.15);
+    }
+
+    /* Corner accent lines (top-left, bottom-right) */
+    .service-card-corner {
+      position: absolute;
+      z-index: 3;
+      background: rgba(255,255,255,0.85);
+      transition: opacity 0.4s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.5s cubic-bezier(0.16,1,0.3,1);
+      opacity: 0;
+    }
+    .service-card:hover .service-card-corner { opacity: 1; }
+
+    .corner-tl-v { width: 2px; height: 20px; top: 10px; left: 10px; transform-origin: top; transform: scaleY(0); transition-delay: 60ms; }
+    .corner-tl-h { width: 20px; height: 2px; top: 10px; left: 10px; transform-origin: left; transform: scaleX(0); transition-delay: 100ms; }
+    .corner-br-v { width: 2px; height: 20px; bottom: 10px; right: 10px; transform-origin: bottom; transform: scaleY(0); transition-delay: 140ms; }
+    .corner-br-h { width: 20px; height: 2px; bottom: 10px; right: 10px; transform-origin: right; transform: scaleX(0); transition-delay: 180ms; }
+
+    .service-card:hover .corner-tl-v { transform: scaleY(1); }
+    .service-card:hover .corner-tl-h { transform: scaleX(1); }
+    .service-card:hover .corner-br-v { transform: scaleY(1); }
+    .service-card:hover .corner-br-h { transform: scaleX(1); }
+
+    /* Arrow CTA button */
+    .service-card-cta {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 4;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.5s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.5s cubic-bezier(0.16,1,0.3,1),
+                  background 0.3s,
+                  border-color 0.3s;
+      transition-delay: 80ms;
+    }
+    .service-card:hover .service-card-cta {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .service-card-cta svg {
+      width: 16px;
+      height: 16px;
+      stroke: #fff;
+      stroke-width: 2;
+      fill: none;
+      transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+    .service-card:hover .service-card-cta svg {
+      transform: rotate(45deg);
+    }
+
+    /* REVIEW CARDS */
+    .review-card {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,31,98,.07);
+      transition: transform .2s;
+    }
+    .review-card:hover { transform: translateY(-4px); }
+
+    /* DISCOUNT SECTION */
+    .discount-section { background: #001F62; }
+    .percent-badge {
+      background: #F8043A;
+      color: #fff;
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 900;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-size: 3rem;
+      line-height: 1;
+      box-shadow: 0 8px 32px rgba(248,4,58,.4);
+      flex-shrink: 0;
+    }
+    .percent-badge span { font-size: 1rem; font-weight: 700; }
+
+    /* FAQ */
+    .faq-item { border-bottom: 1px solid #DDDDDD; }
+    .faq-question {
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #001F62;
+      cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 0;
+      border: none; background: none; width: 100%; text-align: left;
+    }
+    .faq-answer { display: none; padding-bottom: 1rem; color: #0F1E30; line-height: 1.65; }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform .25s; }
+
+    /* FOOTER */
+    footer { background: #001F62; color: rgba(255,255,255,.75); }
+    .footer-link {
+      color: rgba(255,255,255,.65);
+      text-decoration: none;
+      font-size: .9rem;
+      transition: color .15s;
+      display: block;
+      margin-bottom: .35rem;
+    }
+    .footer-link:hover { color: #F9E8C6; }
+
+    /* SECTION HELPERS */
+    .section-tag {
+      display: inline-block;
+      background: #E9EEF8;
+      color: #001F62;
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .25rem .75rem;
+      border-radius: 9999px;
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      line-height: 1em;
+      color: #001F62;
+    }
+
+    /* MOBILE MENU */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    @media (max-width: 768px) {
+      .desktop-nav { display: none; }
+      .mobile-toggle { display: block; }
+    }
+    @media (min-width: 769px) {
+      .mobile-toggle { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HEADER / NAV
+═══════════════════════════════════════════ -->
+<header>
+  <nav class="nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-2 flex-shrink-0">
+          <img src="Logo.png" alt="Pro Nordic Städ AB" class="h-11 w-auto" />
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="desktop-nav flex items-center gap-1">
+          <a href="#tjanster" class="nav-link">Tjänster</a>
+          <a href="#hemstadning" class="nav-link">Hemstädning</a>
+          <a href="#kontor" class="nav-link">Kontorsstädning</a>
+          <a href="#om-oss" class="nav-link">Om oss</a>
+          <a href="#kontakt" class="nav-link">Kontakt</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="tel:+46000000000" class="nav-link hidden sm:inline-flex items-center gap-1">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.82 10a19.79 19.79 0 01-3.07-8.67A2 2 0 013.73 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 9.91a16 16 0 006.18 6.18l1.28-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Ring oss
+          </a>
+          <a href="#boka" class="btn-red">Boka nu</a>
+          <!-- Mobile toggle -->
+          <button class="mobile-toggle text-white p-1" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 12h18M3 6h18M3 18h18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="pb-4">
+        <a href="#tjanster" class="nav-link block py-2">Tjänster</a>
+        <a href="#hemstadning" class="nav-link block py-2">Hemstädning</a>
+        <a href="#kontor" class="nav-link block py-2">Kontorsstädning</a>
+        <a href="#om-oss" class="nav-link block py-2">Om oss</a>
+        <a href="#kontakt" class="nav-link block py-2">Kontakt</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
+    <div class="grid lg:grid-cols-2 gap-10 items-center">
+
+      <!-- Left: copy -->
+      <div class="relative z-10">
+        <h1 class="hero-title mb-5">
+          Professionell<br/>
+          <span>hemstädning</span><br/>
+          till rätt pris!
+        </h1>
+        <p class="text-white/85 text-lg leading-relaxed mb-6 max-w-lg" style="font-family:'Catamaran',sans-serif;">
+          Vill du njuta av ett skinande rent hem – utan att offra din fritid?<br/>
+          Låt våra erfarna städproffs ta hand om arbetet. Vi levererar noggrann och pålitlig hemstädning med högsta kvalitet, så att du kan fokusera på det som verkligen betyder något.<br/>
+          Boka din städning redan idag och upplev skillnaden med professionell service.
+        </p>
+
+        <!-- Star rating badge -->
+        <div class="flex items-center gap-3 mb-8">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl px-4 py-3 flex items-center gap-3 border border-white/20">
+            <div class="flex gap-0.5">
+              <svg width="18" height="18" fill="#F9E8C6" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+              <svg width="18" height="18" fill="#F9E8C6" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+              <svg width="18" height="18" fill="#F9E8C6" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+              <svg width="18" height="18" fill="#F9E8C6" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" style="position:relative;">
+                <defs><linearGradient id="half-star"><stop offset="90%" stop-color="#F9E8C6"/><stop offset="90%" stop-color="rgba(255,255,255,0.3)"/></linearGradient></defs>
+                <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" fill="url(#half-star)"/>
+              </svg>
+            </div>
+            <div class="font-bold text-white text-sm" style="font-family:'Alegreya Sans',sans-serif;">5,9</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="#boka" class="btn-red">Boka städning</a>
+        </div>
+      </div>
+
+      <!-- Right: hero image -->
+      <div class="relative flex justify-center lg:justify-end">
+        <div class="relative overflow-hidden rounded-3xl" style="max-width:28rem; width:100%; border: 3px solid rgba(249,232,198,.2);">
+          <img
+            src="First page picture.jpg"
+            alt="Professionell städning"
+            class="w-full object-cover"
+            style="height:520px; object-position: center center;"
+          />
+          <!-- Cover top-right watermark -->
+          <div style="position:absolute; top:0; right:0; width:110px; height:36px; background:linear-gradient(to bottom left, rgba(0,0,0,0.82) 0%, transparent 100%);"></div>
+          <!-- Cover bottom-left watermark -->
+          <div style="position:absolute; bottom:0; left:0; width:200px; height:38px; background:linear-gradient(to top right, rgba(0,0,0,0.82) 0%, transparent 100%);"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     TRUST STRIP
+═══════════════════════════════════════════ -->
+<section class="trust-strip py-8 border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+
+      <div class="flex flex-col items-center gap-2">
+        <div class="w-12 h-12 rounded-full bg-lightblue flex items-center justify-center">
+          <svg width="26" height="26" fill="none" stroke="#001F62" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h4 class="font-bold text-navy text-sm" style="font-family:'Alegreya Sans',sans-serif;">Godkänt företag</h4>
+        <p class="text-xs text-gray-500">Registrerat & certifierat</p>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <div class="w-12 h-12 rounded-full bg-lightblue flex items-center justify-center">
+          <svg width="26" height="26" fill="none" stroke="#001F62" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h4 class="font-bold text-navy text-sm" style="font-family:'Alegreya Sans',sans-serif;">RUT-avdrag</h4>
+        <p class="text-xs text-gray-500">Upp till 50% rabatt</p>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <div class="w-12 h-12 rounded-full bg-lightblue flex items-center justify-center">
+          <svg width="26" height="26" fill="none" stroke="#001F62" stroke-width="2" viewBox="0 0 24 24"><path d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h4 class="font-bold text-navy text-sm" style="font-family:'Alegreya Sans',sans-serif;">Nöjd kund-garanti</h4>
+        <p class="text-xs text-gray-500">Alltid 100% nöjd</p>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <div class="w-12 h-12 rounded-full bg-lightblue flex items-center justify-center">
+          <svg width="26" height="26" fill="none" stroke="#001F62" stroke-width="2" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </div>
+        <h4 class="font-bold text-navy text-sm" style="font-family:'Alegreya Sans',sans-serif;">Enkel bokning</h4>
+        <p class="text-xs text-gray-500">Online dygnet runt</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SERVICES
+═══════════════════════════════════════════ -->
+<section id="tjanster" class="py-16 lg:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+    <div class="text-center mb-12">
+      <h2 class="section-title">Våra städtjänster</h2>
+      <p class="text-gray-600 mt-4 max-w-2xl mx-auto leading-relaxed" style="font-size:1.15rem;">
+        Pro Nordic Städhjälp & Service AB är en städfirma som jobbar både med privat- och företagskunder i Emmaboda, Nybro, Kalmar och på Öland. Vi erbjuder ett brett utbud av professionella städtjänster – anpassade efter dina behov och din budget.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+      <a href="hemstadning.html" class="service-card">
+        <div class="service-card-label">
+          <div class="service-card-line"></div>
+          <h3>Hemstädning</h3>
+        </div>
+        <div class="service-card-img-wrap">
+          <img src="Hemstädning 2.jpg" alt="Hemstädning" />
+          <div class="service-card-corner corner-tl-v"></div>
+          <div class="service-card-corner corner-tl-h"></div>
+          <div class="service-card-corner corner-br-v"></div>
+          <div class="service-card-corner corner-br-h"></div>
+          <div class="service-card-cta">
+            <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <a href="storstadning.html" class="service-card">
+        <div class="service-card-label">
+          <div class="service-card-line"></div>
+          <h3>Storstädning</h3>
+        </div>
+        <div class="service-card-img-wrap">
+          <img src="Storstädning.jpg" alt="Storstädning" />
+          <div class="service-card-corner corner-tl-v"></div>
+          <div class="service-card-corner corner-tl-h"></div>
+          <div class="service-card-corner corner-br-v"></div>
+          <div class="service-card-corner corner-br-h"></div>
+          <div class="service-card-cta">
+            <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <a href="kontorsstadning.html" class="service-card">
+        <div class="service-card-label">
+          <div class="service-card-line"></div>
+          <h3>Kontorsstädning</h3>
+        </div>
+        <div class="service-card-img-wrap">
+          <img src="Kontorsstädning.jpg" alt="Kontorsstädning" />
+          <div class="service-card-corner corner-tl-v"></div>
+          <div class="service-card-corner corner-tl-h"></div>
+          <div class="service-card-corner corner-br-v"></div>
+          <div class="service-card-corner corner-br-h"></div>
+          <div class="service-card-cta">
+            <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <a href="flyttstadning.html" class="service-card">
+        <div class="service-card-label">
+          <div class="service-card-line"></div>
+          <h3>Flyttstädning</h3>
+        </div>
+        <div class="service-card-img-wrap">
+          <img src="Flyttstädning.jpg" alt="Flyttstädning" />
+          <div class="service-card-corner corner-tl-v"></div>
+          <div class="service-card-corner corner-tl-h"></div>
+          <div class="service-card-corner corner-br-v"></div>
+          <div class="service-card-corner corner-br-h"></div>
+          <div class="service-card-cta">
+            <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <a href="byggstadning.html" class="service-card">
+        <div class="service-card-label">
+          <div class="service-card-line"></div>
+          <h3>Byggstädning</h3>
+        </div>
+        <div class="service-card-img-wrap">
+          <img src="Byggstädning.jpg" alt="Byggstädning" />
+          <div class="service-card-corner corner-tl-v"></div>
+          <div class="service-card-corner corner-tl-h"></div>
+          <div class="service-card-corner corner-br-v"></div>
+          <div class="service-card-corner corner-br-h"></div>
+          <div class="service-card-cta">
+            <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <a href="trappstadning.html" class="service-card">
+        <div class="service-card-label">
+          <div class="service-card-line"></div>
+          <h3>Trappstädning</h3>
+        </div>
+        <div class="service-card-img-wrap">
+          <img src="Trappstädning.jpg" alt="Trappstädning" />
+          <div class="service-card-corner corner-tl-v"></div>
+          <div class="service-card-corner corner-tl-h"></div>
+          <div class="service-card-corner corner-br-v"></div>
+          <div class="service-card-corner corner-br-h"></div>
+          <div class="service-card-cta">
+            <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ═══════════════════════════════════════════
+     FÖNSTERPUTSNING
+═══════════════════════════════════════════ -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- LEFT: Image + Video -->
+      <div class="flex flex-col gap-6">
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <img
+            src="Window cleaning.jpg"
+            alt="Fönsterputsning"
+            class="w-full object-cover"
+            style="max-height:320px;"
+          />
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <video autoplay muted loop playsinline controls class="w-full" style="max-height:320px; background:#000;">
+            <source src="Window cleaning video.mp4" type="video/mp4" />
+            Din webbläsare stöder inte videouppspelning.
+          </video>
+        </div>
+      </div>
+
+      <!-- RIGHT: Text -->
+      <div>
+        <div class="section-tag">Fönsterputsning</div>
+        <h2 style="font-family:'Alegreya Sans',sans-serif; font-weight:900; font-size:clamp(2rem,4vw,2.8rem); line-height:1.1em; color:#001F62; margin-bottom:1.25rem;">
+          Fönsterputsning
+        </h2>
+        <div class="space-y-4 leading-relaxed text-base" style="color:#000000;">
+          <p>Med rena fönster kan ditt hem eller din affärslokal verkligen glänsa. Här erbjuder vi en professionell fönsterputsningstjänst som inte bara ger dina fönster en skinande ren yta utan också förbättrar utseendet och atmosfären i ditt utrymme.</p>
+          <p>Vårt erfarna team av fönsterputsare är utrustade med den senaste tekniken och de bästa rengöringsprodukterna för att garantera ett felfritt resultat varje gång. Oavsett om det är stora panoramafönster eller små, invecklade fönster, tar vi hand om varje yta med precision och noggrannhet.</p>
+          <p>Vi förstår vikten av att ha rena fönster både för estetiken och för att bevara fönstrens livslängd. Därför använder vi skonsamma metoder och produkter anpassade till olika typer av fönstermaterial för att undvika repor eller skador.</p>
+          <p>Säkerhet är alltid nummer ett. Vi är stolta över att ta oss tid att slutföra städningen säkert och effektivt — oavsett om det behövs sent på dagen, under en helg eller vid en tillfällig rusning.</p>
+        </div>
+        <div class="mt-8">
+          <a href="fonsterputs.html" style="background:#F8043A; color:#fff; font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:1rem; padding:.55rem 1.4rem; border-radius:9999px; text-decoration:none; display:inline-block; box-shadow:0 4px 16px rgba(248,4,58,.35); transition:transform .2s, filter .15s;" onmouseover="this.style.transform='translateY(-2px)';this.style.filter='brightness(1.08)'" onmouseout="this.style.transform='';this.style.filter=''">
+            Läs mer om fönsterputsning
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     TEAM / GALLERY
+═══════════════════════════════════════════ -->
+<section class="py-16" style="background:#F0F5F5;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10">
+      <div class="section-tag">Vårt team</div>
+      <h2 class="section-title" style="font-size:clamp(2.2rem,5vw,3.5rem);">Erfarna och pålitliga städare</h2>
+    </div>
+    <div class="max-w-3xl mx-auto">
+      <h3 class="font-black text-navy text-2xl mb-5" style="font-family:'Alegreya Sans',sans-serif;">Trygg och professionell städning – varje gång</h3>
+      <div class="space-y-4 text-gray-600 leading-relaxed text-base">
+        <p>Hos Pro Nordic städhjälp &amp; service kan du känna dig helt trygg. All vår personal är noggrant kontrollerad, utbildad och fullt försäkrad. Vi säkerställer hög kvalitet genom regelbunden uppföljning och kvalitetskontroller.</p>
+        <p>Våra städteam arbetar alltid i par och tar med sig all utrustning som behövs. Innan vi lämnar ditt hem görs en noggrann kvalitetskontroll – och du är alltid välkommen att själv godkänna resultatet.</p>
+        <p>Skulle ditt ordinarie team vara frånvarande ser vi till att ersätta med ett annat professionellt team, så att din städning sker som planerat utan avbrott.</p>
+        <p>Med tydlig profil, märkta bilar och professionell arbetsklädsel vet du alltid att du får service du kan lita på.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+<!-- ═══════════════════════════════════════════
+     ECO / MILJÖVÄNLIG
+═══════════════════════════════════════════ -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- LEFT: Logo + Text -->
+      <div>
+        <!-- Eco Logo as heading -->
+        <img src="Eco loggo.jpg" alt="Miljövänlig städning" style="max-height:90px; width:auto; margin-bottom:1.5rem;" />
+
+        <div class="space-y-4 leading-relaxed text-base" style="color:#000000;">
+          <p>
+            Pro Nordic Städhjälp &amp; Service AB är ett miljövänligt städföretag. Vi förespråkar användningen av naturliga rengöringsprodukter för att förbättra miljön. Dessutom är det bättre för din och våra städares hälsa att använda naturliga rengöringsprodukter.
+          </p>
+          <p>
+            För en trygg och hållbar inomhusmiljö använder vi alltid miljömärkta rengöringsmedel. Rengöringsmedlen är giftfria och tillverkade av naturliga, biologiskt nedbrytbara ingredienser. De är också idealiska för barn, djur och känsliga områden.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Two images -->
+      <div class="flex flex-col gap-6">
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <img
+            src="Eco nature.jpg"
+            alt="Naturliga rengöringsprodukter"
+            class="w-full object-cover"
+            style="max-height:280px;"
+          />
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <img
+            src="Eco.jpg"
+            alt="Miljövänlig städning"
+            class="w-full object-cover"
+            style="max-height:280px;"
+          />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     REVIEWS
+═══════════════════════════════════════════ -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10">
+      <div class="section-tag">Recensioner</div>
+      <h2 class="section-title">Vad våra kunder säger</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="review-card">
+        <div class="flex gap-1 mb-3">
+          <span class="text-yellow-400 text-lg">★★★★★</span>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-4">"Fantastisk service! Hemmet ser ut som nytt efter varje städning. Personalen är pålitlig och noggrann. Kan verkligen rekommendera Pro Nordic Städ!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-lightblue flex items-center justify-center font-bold text-navy text-sm">A</div>
+          <div>
+            <div class="font-bold text-navy text-sm" style="font-family:'Alegreya Sans',sans-serif;">Anna Lindström</div>
+            <div class="text-xs text-gray-400">Stockholms innerstad</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="flex gap-1 mb-3">
+          <span class="text-yellow-400 text-lg">★★★★★</span>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-4">"Bästa städfirman jag anlitat! Alltid i tid, alltid ett perfekt resultat. RUT-avdraget gör det dessutom väldigt prisvärt. Starkt rekommenderat!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-lightblue flex items-center justify-center font-bold text-navy text-sm">M</div>
+          <div>
+            <div class="font-bold text-navy text-sm" style="font-family:'Alegreya Sans',sans-serif;">Marcus Bergström</div>
+            <div class="text-xs text-gray-400">Solna</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="flex gap-1 mb-3">
+          <span class="text-yellow-400 text-lg">★★★★★</span>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-4">"Anlitat dem för kontorsstädning i 2 år nu. Alltid nöjd! Proffesionellt bemötande och otroligt bra resultat. Varmt rekommenderas till alla."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-lightblue flex items-center justify-center font-bold text-navy text-sm">S</div>
+          <div>
+            <div class="font-bold text-navy text-sm" style="font-family:'Alegreya Sans',sans-serif;">Sofia Karlsson</div>
+            <div class="text-xs text-gray-400">Nacka</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FAQ
+═══════════════════════════════════════════ -->
+<section class="py-16 bg-white">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10">
+      <div class="section-tag">Vanliga frågor</div>
+      <h2 class="section-title">Har du frågor?</h2>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Hur bokar jag en städning?
+        <svg class="faq-chevron w-5 h-5 text-navy flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="faq-answer">
+        Du kan enkelt boka via vår hemsida, ringa oss eller skicka ett mail. Vi svarar alltid inom 24 timmar på vardagar. Du väljer datum, tid och vilken tjänst du önskar, och vi fixar resten!
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Vad ingår i en hemstädning?
+        <svg class="faq-chevron w-5 h-5 text-navy flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="faq-answer">
+        En vanlig hemstädning inkluderar dammtorkning, dammsugning, moppning, rengöring av kök (spis, diskbänk, mikrovågsugn), badrum (toalett, dusch/badkar, handfat) och tömning av papperskorgar. Vi kan anpassa efter dina önskemål.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Hur fungerar RUT-avdraget?
+        <svg class="faq-chevron w-5 h-5 text-navy flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="faq-answer">
+        RUT-avdraget ger dig 50% rabatt på arbetskostnaden för hushållstjänster. Vi ansöker direkt hos Skatteverket, och du betalar bara halva priset på fakturan. Maxbeloppet är 75 000 kr per person och år (2024).
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Behöver jag vara hemma under städningen?
+        <svg class="faq-chevron w-5 h-5 text-navy flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="faq-answer">
+        Nej, det behöver du inte! Många av våra kunder lämnar en nyckel eller nyckelkod. Alla våra städare är bakgrundskontrollerade och vi är fullt försäkrade. Du kan tryggt lämna ditt hem i våra händer.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Använder ni miljövänliga produkter?
+        <svg class="faq-chevron w-5 h-5 text-navy flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="faq-answer">
+        Ja! Vi använder enbart miljömärkta och allergivänliga rengöringsmedel. Vi värnar om miljön och ditt hem, och väljer alltid produkter som är bra för både människor och natur.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Vad händer om jag inte är nöjd?
+        <svg class="faq-chevron w-5 h-5 text-navy flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="faq-answer">
+        Vi har en 100% nöjd kund-garanti. Om du inte är helt nöjd med resultatet kontaktar du oss inom 24 timmar och vi kommer tillbaka och åtgärdar det utan extra kostnad. Inga krångel, ingen diskussion.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CTA / BOOKING SECTION
+═══════════════════════════════════════════ -->
+<section id="boka" class="py-16" style="background:#E9EEF8;">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+    <div class="section-tag">Boka nu</div>
+    <h2 class="section-title mb-4">Redo för ett rent hem?</h2>
+    <p class="text-gray-600 mb-8 leading-relaxed">
+      Fyll i formuläret nedan eller ring oss direkt. Vi svarar snabbt och anpassar oss efter dina önskemål.
+    </p>
+
+    <form class="bg-white rounded-2xl p-6 md:p-8 shadow-sm text-left space-y-4" onsubmit="return false;">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-navy mb-1">Förnamn *</label>
+          <input type="text" placeholder="Anna" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-teal transition-colors" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-navy mb-1">Efternamn *</label>
+          <input type="text" placeholder="Lindström" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-teal transition-colors" />
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-navy mb-1">E-post *</label>
+          <input type="email" placeholder="anna@example.com" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-teal transition-colors" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-navy mb-1">Telefon *</label>
+          <input type="tel" placeholder="070-000 00 00" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-teal transition-colors" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-navy mb-1">Tjänst</label>
+        <select class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-teal transition-colors bg-white">
+          <option>Hemstädning</option>
+          <option>Kontorsstädning</option>
+          <option>Fönsterputs</option>
+          <option>Storstädning</option>
+          <option>Flyttstädning</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-navy mb-1">Meddelande</label>
+        <textarea rows="3" placeholder="Berätta mer om dina behov..." class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-teal transition-colors resize-none"></textarea>
+      </div>
+      <button type="submit" class="btn-red w-full text-center py-3 text-base font-bold">Skicka förfrågan</button>
+    </form>
+  </div>
+</section>
+
+
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer id="kontakt">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+
+      <!-- Brand -->
+      <div class="col-span-2 md:col-span-1">
+        <img src="Logo.png" alt="Pro Nordic Städ AB" class="h-14 w-auto mb-4" />
+        <p class="text-white/60 text-sm leading-relaxed max-w-xs">
+          Professionell städning i Stockholm sedan 2016. Pålitliga, noggranna och miljömedvetna.
+        </p>
+        <div class="flex gap-3 mt-4">
+          <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+            <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+            <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path fill="#001F62" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#001F62" stroke-width="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tjänster -->
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3" style="font-family:'Alegreya Sans',sans-serif;">Tjänster</h4>
+        <a href="#hemstadning" class="footer-link">Hemstädning</a>
+        <a href="#kontor" class="footer-link">Kontorsstädning</a>
+        <a href="#tjanster" class="footer-link">Fönsterputs</a>
+        <a href="#tjanster" class="footer-link">Storstädning</a>
+        <a href="#tjanster" class="footer-link">Flyttstädning</a>
+      </div>
+
+      <!-- Företaget -->
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3" style="font-family:'Alegreya Sans',sans-serif;">Företaget</h4>
+        <a href="#om-oss" class="footer-link">Om oss</a>
+        <a href="#" class="footer-link">Karriär</a>
+        <a href="#" class="footer-link">Hållbarhet</a>
+        <a href="#" class="footer-link">Integritetspolicy</a>
+        <a href="#" class="footer-link">Allmänna villkor</a>
+      </div>
+
+      <!-- Kontakt -->
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3" style="font-family:'Alegreya Sans',sans-serif;">Kontakt</h4>
+        <p class="footer-link flex items-start gap-2">
+          <svg class="flex-shrink-0 mt-0.5" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.82 10a19.79 19.79 0 01-3.07-8.67A2 2 0 013.73 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 9.91a16 16 0 006.18 6.18l1.28-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          070-000 00 00
+        </p>
+        <p class="footer-link flex items-start gap-2">
+          <svg class="flex-shrink-0 mt-0.5" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          info@pronordicstad.se
+        </p>
+        <p class="footer-link flex items-start gap-2">
+          <svg class="flex-shrink-0 mt-0.5" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Stockholm, Sverige
+        </p>
+        <p class="text-white/40 text-xs mt-3">Mån–Fre: 07:00–18:00</p>
+      </div>
+
+    </div>
+
+    <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-3">
+      <p class="text-white/40 text-xs">© 2024 Pro Nordic Städ AB. Alla rättigheter förbehållna.</p>
+      <p class="text-white/40 text-xs">Org.nr: 000000-0000 | F-skattsedel | Momsregistrerat</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Mobile menu close on link click
+  document.querySelectorAll('#mobile-menu .nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.remove('open');
+    });
+  });
+
+  // Simple scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .review-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s cubic-bezier(.34,1.56,.64,1)';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>

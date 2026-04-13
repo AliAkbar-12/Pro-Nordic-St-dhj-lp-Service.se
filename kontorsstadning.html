@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontorsstädning – Pro Nordic Städ AB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700;900&family=Catamaran:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:      '#001F62',
+            cream:     '#F9E8C6',
+            red:       '#F8043A',
+            green:     '#00B163',
+            teal:      '#00A8C2',
+            lightblue: '#E9EEF8',
+            mint:      '#F0F5F5',
+            dark:      '#0F1E30',
+          },
+          fontFamily: {
+            display: ['"Alegreya Sans"', 'sans-serif'],
+            body:    ['Catamaran', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Catamaran', sans-serif;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E9EEF8 100%);
+      color: #0F1E30;
+      margin: 0;
+      padding: 0;
+    }
+    h1, h2, h3, h4, h5 {
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 900;
+    }
+    nav { background: #001F62; }
+    .nav-link {
+      color: #fff;
+      font-family: 'Catamaran', sans-serif;
+      font-weight: 600;
+      font-size: .95rem;
+      text-decoration: none;
+      padding: .4rem .8rem;
+      border-radius: 6px;
+      transition: background .15s, color .15s;
+    }
+    .nav-link:hover { background: rgba(255,255,255,.12); }
+    .btn-red {
+      background: #F8043A;
+      color: #fff;
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: .55rem 1.4rem;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .2s, box-shadow .2s, filter .15s;
+      box-shadow: 0 4px 16px rgba(248,4,58,.35);
+    }
+    .btn-red:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 8px 24px rgba(248,4,58,.45); }
+    .section-tag {
+      display: inline-block;
+      background: #E9EEF8;
+      color: #001F62;
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .25rem .75rem;
+      border-radius: 9999px;
+      margin-bottom: .75rem;
+    }
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+    @media (max-width: 768px) {
+      .desktop-nav { display: none; }
+      .mobile-toggle { display: block; }
+    }
+    @media (min-width: 769px) {
+      .mobile-toggle { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <nav>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2 flex-shrink-0">
+          <img src="Logo.png" alt="Pro Nordic Städ AB" class="h-11 w-auto" />
+        </a>
+        <div class="desktop-nav flex items-center gap-1">
+          <a href="index.html#tjanster" class="nav-link">Tjänster</a>
+          <a href="index.html#om-oss" class="nav-link">Om oss</a>
+          <a href="index.html#kontakt" class="nav-link">Kontakt</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="tel:+46000000000" class="nav-link hidden sm:inline-flex items-center gap-1">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.82 10a19.79 19.79 0 01-3.07-8.67A2 2 0 013.73 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 9.91a16 16 0 006.18 6.18l1.28-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Ring oss
+          </a>
+          <a href="index.html#boka" class="btn-red">Boka nu</a>
+          <button class="mobile-toggle text-white p-1" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="pb-4">
+        <a href="index.html#tjanster" class="nav-link block py-2">Tjänster</a>
+        <a href="index.html#om-oss" class="nav-link block py-2">Om oss</a>
+        <a href="index.html#kontakt" class="nav-link block py-2">Kontakt</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+<!-- MAIN CONTENT -->
+<section class="py-16 lg:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+      <!-- LEFT: Text -->
+      <div>
+        <div class="section-tag">Kontorsstädning</div>
+        <h1 style="font-family:'Alegreya Sans',sans-serif; font-weight:900; font-size:clamp(2rem,4.5vw,3rem); line-height:1.1em; color:#001F62;" class="mb-6">
+          Vi städar, sanerar och desinficerar kontorsutrymmen
+        </h1>
+        <div class="space-y-5 leading-relaxed text-base" style="color:#000000;">
+          <p>
+            Ert kontors renlighet återspeglar hur väl det fungerar. Ett sätt att se till att ert kontor är så rent och funktionellt som möjligt är att ringa experterna på Pro Nordic städhjälp &amp; service. Oavsett om ni behöver städning av stora företagskontor eller har en mindre verksamhet, är vi redo att arbeta med era behov och budget. Vårt uppdrag är att göra ert rena kontor till vårt jobb så att era anställda kan fokusera på sina.
+          </p>
+          <h2 style="font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:1.4rem; color:#001F62; margin-top:1.5rem; margin-bottom:.5rem;">
+            Att ha ett rent kontor är en investering
+          </h2>
+          <p>
+            Ett rent kontor innebär att ge dina anställda en plats där de trivs med att arbeta. Dessutom kan det förbättra dina anställdas hälsa genom att minska deras exponering för bakterier och irriterande ämnen. Damm kan irritera bihålorna, vilket gör att anställda rör vid ansiktet oftare och blir sjuka. Dessutom kan dammansamling främja tillväxten av osäkert mögel.
+          </p>
+          <p>
+            Förutom att hjälpa anställda kan regelbunden rengöring av din kontorsbyggnad förlänga livslängden på utrustningen inuti. Regelbunden rengöring av möbler kan förlänga dess livslängd och bidra till att göra ditt kontor mer attraktivt för besökare, oavsett om de kommer från andra företag eller är kunder!
+          </p>
+          <p>
+            Slutligen är ett välskött kontor ett som inte kräver omfattande djuprengöringar lika ofta. Om ett kontor städas regelbundet kommer eventuella tunga rengöringar inte att vara lika dyra eftersom de kommer att vara mindre intensiva tack vare vårt regelbundna hårda arbete.
+          </p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="index.html#boka" class="btn-red">Boka kontorsstädning</a>
+          <a href="index.html" style="background:transparent; color:#001F62; font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:1rem; padding:.55rem 1.4rem; border-radius:9999px; border:2px solid #001F62; text-decoration:none; display:inline-block; transition:background .15s;" onmouseover="this.style.background='#E9EEF8'" onmouseout="this.style.background='transparent'">
+            ← Tillbaka
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Image + Video -->
+      <div class="flex flex-col gap-6">
+
+        <!-- Image -->
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <img
+            src="Kontor bild.jpg"
+            alt="Kontorsstädning"
+            class="w-full object-cover"
+            style="max-height:340px;"
+          />
+        </div>
+
+        <!-- Video -->
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            class="w-full"
+            style="max-height:340px; background:#000;"
+          >
+            <source src="Kontor video.mp4" type="video/mp4" />
+            Din webbläsare stöder inte videouppspelning.
+          </video>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- MOMENTS / ACCORDION -->
+<section class="py-16" style="background:#F0F5F5;">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+
+    <h2 class="mb-4" style="font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:2rem; color:#001F62;">Momentum</h2>
+
+    <p class="mb-8" style="color:#000; font-size:1.15rem;">
+      I kontorsstädningen ingår följande moment. Har du fler önskemål anpassar vi gärna tjänsten efter dina behov.
+    </p>
+
+    <!-- Moment 1: Kontor / konferensrum -->
+    <div class="moment-item" style="border-bottom:1px solid #DDDDDD;">
+      <button class="moment-btn" onclick="toggleMoment(this)" style="font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:1.15rem; color:#001F62; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:1.1rem 0; border:none; background:none; width:100%; text-align:left;">
+        Kontor / konferensrum
+        <svg class="moment-chevron" style="transition:transform .25s; flex-shrink:0;" width="22" height="22" fill="none" stroke="#001F62" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="moment-content" style="display:none; padding-bottom:1.2rem;">
+        <ul style="color:#000; line-height:1.9; list-style:none; padding:0; margin:0; font-size:.97rem;">
+          <li>✓ &nbsp;Tömning av papperskorgar för att upprätthålla en ren och trivsam arbetsmiljö.</li>
+          <li>✓ &nbsp;Dammtorkning av fria ytor, såsom skrivbord och övriga arbetsytor.</li>
+          <li>✓ &nbsp;Avborstning samt iordningställande av sittmöbler för ett prydligt och välkomnande intryck.</li>
+          <li>✓ &nbsp;Plockning av disk och start av diskmaskin för en organiserad pentryyta.</li>
+          <li>✓ &nbsp;Dammsugning av mattor för att avlägsna damm och smuts.</li>
+          <li>✓ &nbsp;Moppning och/eller fukttorkning av golv för en ren och hygienisk yta.</li>
+          <li>✓ &nbsp;Torkning av whiteboardtavlor för en fräsch och användningsklar arbetsyta.</li>
+          <li>✓ &nbsp;Iordningställande av möbler och utrustning för en strukturerad arbetsplats.</li>
+          <li>✓ &nbsp;Rengöring av tangentbord och datormöss för att minska bakterier på arbetsytorna.</li>
+          <li>✓ &nbsp;Borttagning av fläckar från glasytor för en klar och ren finish.</li>
+          <li>✓ &nbsp;Torkning av fönsterlister och fönsterbrädor för en dammfri och fräsch miljö.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Moment 2: Toaletter / dusch -->
+    <div class="moment-item" style="border-bottom:1px solid #DDDDDD;">
+      <button class="moment-btn" onclick="toggleMoment(this)" style="font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:1.15rem; color:#001F62; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:1.1rem 0; border:none; background:none; width:100%; text-align:left;">
+        Toaletter / dusch
+        <svg class="moment-chevron" style="transition:transform .25s; flex-shrink:0;" width="22" height="22" fill="none" stroke="#001F62" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="moment-content" style="display:none; padding-bottom:1.2rem;">
+        <ul style="color:#000; line-height:1.9; list-style:none; padding:0; margin:0; font-size:.97rem;">
+          <li>✓ &nbsp;Tömning av papperskorgar för att upprätthålla en ren och välordnad miljö.</li>
+          <li>✓ &nbsp;Rengöring av sanitära installationer för att säkerställa god hygien och fräsch känsla.</li>
+          <li>✓ &nbsp;Rengöring av speglar för en klar och fläckfri finish.</li>
+          <li>✓ &nbsp;Fukttorkning av golv för att uppnå en ren och trygg yta.</li>
+          <li>✓ &nbsp;Påfyllning samt byte av tvål och papper för att bibehålla god handhygien.</li>
+          <li>✓ &nbsp;Borttagning av fläckar från strömbrytare och dörrhandtag för att minska spridning av bakterier.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Moment 3: Kopiering / arkiv / vilorum / förråd -->
+    <div class="moment-item" style="border-bottom:1px solid #DDDDDD;">
+      <button class="moment-btn" onclick="toggleMoment(this)" style="font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:1.15rem; color:#001F62; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:1.1rem 0; border:none; background:none; width:100%; text-align:left;">
+        Kopiering / arkiv / vilorum / förråd
+        <svg class="moment-chevron" style="transition:transform .25s; flex-shrink:0;" width="22" height="22" fill="none" stroke="#001F62" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="moment-content" style="display:none; padding-bottom:1.2rem;">
+        <ul style="color:#000; line-height:1.9; list-style:none; padding:0; margin:0; font-size:.97rem;">
+          <li>✓ &nbsp;Moppning och/eller fukttorkning av golv för att säkerställa en ren och hygienisk yta.</li>
+          <li>✓ &nbsp;Dammsugning av mattor för att effektivt avlägsna damm, smuts och partiklar.</li>
+          <li>✓ &nbsp;Dammtorkning av fria ytor, såsom skrivbord och andra arbetsytor, för en fräsch miljö.</li>
+          <li>✓ &nbsp;Tömning av papperskorgar för att upprätthålla en ordnad och skräpfri arbetsplats.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  function toggleMoment(btn) {
+    const item = btn.closest('.moment-item');
+    const content = item.querySelector('.moment-content');
+    const chevron = btn.querySelector('.moment-chevron');
+    const isOpen = content.style.display === 'block';
+    content.style.display = isOpen ? 'none' : 'block';
+    chevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+  }
+</script>
+
+
+<!-- FOOTER -->
+<footer style="background:#001F62; color:rgba(255,255,255,.75);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <img src="Logo.png" alt="Pro Nordic Städ AB" class="h-10 w-auto" />
+      <p style="color:rgba(255,255,255,.4); font-size:.85rem;">© 2024 Pro Nordic Städ AB. Alla rättigheter förbehållna.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Byggstädning – Pro Nordic Städ AB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700;900&family=Catamaran:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:      '#001F62',
+            cream:     '#F9E8C6',
+            red:       '#F8043A',
+            green:     '#00B163',
+            teal:      '#00A8C2',
+            lightblue: '#E9EEF8',
+            mint:      '#F0F5F5',
+            dark:      '#0F1E30',
+          },
+          fontFamily: {
+            display: ['"Alegreya Sans"', 'sans-serif'],
+            body:    ['Catamaran', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Catamaran', sans-serif;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E9EEF8 100%);
+      color: #0F1E30;
+      margin: 0;
+      padding: 0;
+    }
+    h1, h2, h3, h4, h5 {
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 900;
+    }
+    nav { background: #001F62; }
+    .nav-link {
+      color: #fff;
+      font-family: 'Catamaran', sans-serif;
+      font-weight: 600;
+      font-size: .95rem;
+      text-decoration: none;
+      padding: .4rem .8rem;
+      border-radius: 6px;
+      transition: background .15s, color .15s;
+    }
+    .nav-link:hover { background: rgba(255,255,255,.12); }
+    .btn-red {
+      background: #F8043A;
+      color: #fff;
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: .55rem 1.4rem;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .2s, box-shadow .2s, filter .15s;
+      box-shadow: 0 4px 16px rgba(248,4,58,.35);
+    }
+    .btn-red:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 8px 24px rgba(248,4,58,.45); }
+    .section-tag {
+      display: inline-block;
+      background: #E9EEF8;
+      color: #001F62;
+      font-family: 'Alegreya Sans', sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .25rem .75rem;
+      border-radius: 9999px;
+      margin-bottom: .75rem;
+    }
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+    @media (max-width: 768px) {
+      .desktop-nav { display: none; }
+      .mobile-toggle { display: block; }
+    }
+    @media (min-width: 769px) {
+      .mobile-toggle { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <nav>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2 flex-shrink-0">
+          <img src="Logo.png" alt="Pro Nordic Städ AB" class="h-11 w-auto" />
+        </a>
+        <div class="desktop-nav flex items-center gap-1">
+          <a href="index.html#tjanster" class="nav-link">Tjänster</a>
+          <a href="index.html#om-oss" class="nav-link">Om oss</a>
+          <a href="index.html#kontakt" class="nav-link">Kontakt</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="tel:+46000000000" class="nav-link hidden sm:inline-flex items-center gap-1">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.82 10a19.79 19.79 0 01-3.07-8.67A2 2 0 013.73 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 9.91a16 16 0 006.18 6.18l1.28-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Ring oss
+          </a>
+          <a href="index.html#boka" class="btn-red">Boka nu</a>
+          <button class="mobile-toggle text-white p-1" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="pb-4">
+        <a href="index.html#tjanster" class="nav-link block py-2">Tjänster</a>
+        <a href="index.html#om-oss" class="nav-link block py-2">Om oss</a>
+        <a href="index.html#kontakt" class="nav-link block py-2">Kontakt</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+<!-- MAIN CONTENT -->
+<section class="py-16 lg:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+      <!-- LEFT: Text -->
+      <div>
+        <div class="section-tag">Byggstädning</div>
+        <h1 style="font-family:'Alegreya Sans',sans-serif; font-weight:900; font-size:clamp(2rem,4.5vw,3rem); line-height:1.1em; color:#001F62;" class="mb-6">
+          Professionell byggstädning och efter renoveringsstädning
+        </h1>
+        <div class="space-y-5 leading-relaxed text-base" style="color:#000000;">
+          <p>
+            Bygg och renoveringar är stökiga. Projekt inkluderar ofta både rivning och installation, lämnar kvar oanvänt material och ger ett helt annat slutresultat än vad du kanske hade föreställt dig. Det finns ett viktigt steg mellan slutet av en renovering och överlämnandet av nyckeln: en efterrenoveringsstädning.
+          </p>
+          <p>
+            Efter renoveringsstädning handlar det inte bara om damm. Det kräver att man vet hur man gör sig av med farliga material på rätt sätt, hur man rengör och polerar helt nya golv och väggar, och att man tar itu med säkerhetsproblem som lösa ledningar eller läckor. Tänk på efterrenoveringsstädning som att korrekturläsa en bok: det kan vara det sista steget, men det är avgörande för att säkerställa att slutprodukten är exakt vad den ska vara.
+          </p>
+          <p>
+            På Pro Nordic Städhjälp &amp; Service erbjuder våra professionella efter renovering städningstjänster en grundlig, detaljerad och flerfasig rengöring av ditt nya eller renoverade utrymme. Vi kan arbeta direkt med dina entreprenörer för att tillhandahålla professionell städning mot slutet av byggprocessen, åtgärda eventuella oavslutade problem samtidigt som vi ser till att ditt utrymme är beboeligt och attraktivt. Med andra ord är professionell byggstädning det som förvandlar ditt utrymme till ett hem.
+          </p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="index.html#boka" class="btn-red">Boka byggstädning</a>
+          <a href="index.html" style="background:transparent; color:#001F62; font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:1rem; padding:.55rem 1.4rem; border-radius:9999px; border:2px solid #001F62; text-decoration:none; display:inline-block; transition:background .15s;" onmouseover="this.style.background='#E9EEF8'" onmouseout="this.style.background='transparent'">
+            ← Tillbaka
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Image + Video -->
+      <div class="flex flex-col gap-6">
+
+        <!-- Image -->
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <img
+            src="Byggstäddning bild.jpg"
+            alt="Byggstädning"
+            class="w-full object-cover"
+            style="max-height:340px;"
+          />
+        </div>
+
+        <!-- Video -->
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            class="w-full"
+            style="max-height:340px; background:#000;"
+          >
+            <source src="Byggstädning bild.mp4" type="video/mp4" />
+            Din webbläsare stöder inte videouppspelning.
+          </video>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- MOMENTS / ACCORDION -->
+<section class="py-16" style="background:#F0F5F5;">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+
+    <h2 class="mb-4" style="font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:2rem; color:#001F62;">Momentum</h2>
+
+    <p class="mb-8" style="color:#000; font-size:1.15rem;">
+      I byggstädningen ingår följande moment. Har du fler önskemål anpassar vi gärna tjänsten efter dina behov.
+    </p>
+
+    <!-- Moment 1: Faserna i efterstädning -->
+    <div class="moment-item" style="border-bottom:1px solid #DDDDDD;">
+      <button class="moment-btn" onclick="toggleMoment(this)" style="font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:1.15rem; color:#001F62; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:1.1rem 0; border:none; background:none; width:100%; text-align:left;">
+        Faserna i efterstädning
+        <svg class="moment-chevron" style="transition:transform .25s; flex-shrink:0;" width="22" height="22" fill="none" stroke="#001F62" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="moment-content" style="display:none; padding-bottom:1.2rem;">
+        <p style="color:#000; font-size:.97rem; margin-bottom:.75rem;">Vad ingår i husstädning efter byggnation? Städning efter renovering inkluderar ofta:</p>
+        <ul style="color:#000; line-height:1.9; list-style:none; padding:0; margin:0; font-size:.97rem;">
+          <li>✓ &nbsp;Att ta bort damm, smuts och märken från alla ytor.</li>
+          <li>✓ &nbsp;Att damma och damma träslöjd, inventarier och apparater.</li>
+          <li>✓ &nbsp;Att rengöra lister, golvlister, karmar och dörrkarmar.</li>
+          <li>✓ &nbsp;Att rengöra murverk, inklusive kakel eller tegel.</li>
+          <li>✓ &nbsp;Att ta bort klistermärken och etiketter från alla installationer.</li>
+          <li>✓ &nbsp;Att se till att resten av huset är rent efter byggnationen.</li>
+          <li style="margin-top:.75rem; list-style:none;">För vissa projekt kommer du också att ha en sista utvändig rengöring. Vi går igenom alla faser i det här avsnittet, med början med grovstädningen.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Moment 2: Grovstädning -->
+    <div class="moment-item" style="border-bottom:1px solid #DDDDDD;">
+      <button class="moment-btn" onclick="toggleMoment(this)" style="font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:1.15rem; color:#001F62; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:1.1rem 0; border:none; background:none; width:100%; text-align:left;">
+        Grovstädning
+        <svg class="moment-chevron" style="transition:transform .25s; flex-shrink:0;" width="22" height="22" fill="none" stroke="#001F62" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="moment-content" style="display:none; padding-bottom:1.2rem;">
+        <p style="color:#000; font-size:.97rem; line-height:1.8;">
+          Grovstädningsfasen sker antingen under eller strax efter att byggarbetet är avslutat. Grovstädning kan innefatta att skrubba ner plywood eller betong för att säkerställa att det nya golvet installeras korrekt. Grovstädningsfasen kommer till stor del att innefatta korrekt bortskaffande av skräp, överblivna byggmaterial och andra stora delar. Det kommer också att innefatta att ta bort klistermärken och etiketter från dörrar, fönster och andra föremål, samt att dammsuga hela utrymmet.
+        </p>
+      </div>
+    </div>
+
+    <!-- Moment 3: Lättstädning -->
+    <div class="moment-item" style="border-bottom:1px solid #DDDDDD;">
+      <button class="moment-btn" onclick="toggleMoment(this)" style="font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:1.15rem; color:#001F62; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:1.1rem 0; border:none; background:none; width:100%; text-align:left;">
+        Lättstädning
+        <svg class="moment-chevron" style="transition:transform .25s; flex-shrink:0;" width="22" height="22" fill="none" stroke="#001F62" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="moment-content" style="display:none; padding-bottom:1.2rem;">
+        <p style="color:#000; font-size:.97rem; line-height:1.8;">
+          Lättstädningsfasen är den mest arbetsintensiva fasen av städningen efter byggnationen, och den kräver också mest utrustning. Toaletter, kök och andra rum som tjänar ett specifikt syfte kommer att tas om hand. Installationer som toaletter, handfat, fönster, skåp och bänkskivor kommer också att få en grundlig rengöring.
+        </p>
+      </div>
+    </div>
+
+    <!-- Moment 4: Slutstädning -->
+    <div class="moment-item" style="border-bottom:1px solid #DDDDDD;">
+      <button class="moment-btn" onclick="toggleMoment(this)" style="font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:1.15rem; color:#001F62; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:1.1rem 0; border:none; background:none; width:100%; text-align:left;">
+        Slutstädning
+        <svg class="moment-chevron" style="transition:transform .25s; flex-shrink:0;" width="22" height="22" fill="none" stroke="#001F62" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="moment-content" style="display:none; padding-bottom:1.2rem;">
+        <p style="color:#000; font-size:.97rem; line-height:1.8;">
+          Den sista fasen är den slutliga städningen, vilket är det steg där sista minuten-uppfräschningar appliceras. Allt damm eller smuts som har lagt sig sedan den andra fasen kommer nu att dammsugsas eller torkas upp. Vårt team kommer också att gå igenom utrymmet med en fintandad kam för att torka bort eventuella fläckar, fingeravtryck och märken som lämnats kvar av byggnationen.
+        </p>
+      </div>
+    </div>
+
+    <!-- Moment 5: Utvändig byggstädning -->
+    <div class="moment-item" style="border-bottom:1px solid #DDDDDD;">
+      <button class="moment-btn" onclick="toggleMoment(this)" style="font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:1.15rem; color:#001F62; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:1.1rem 0; border:none; background:none; width:100%; text-align:left;">
+        Utvändig byggstädning
+        <svg class="moment-chevron" style="transition:transform .25s; flex-shrink:0;" width="22" height="22" fill="none" stroke="#001F62" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="moment-content" style="display:none; padding-bottom:1.2rem;">
+        <p style="color:#000; font-size:.97rem; line-height:1.8;">
+          För projekt där byggnationen inkluderade utvändigt arbete kommer vårt team också att göra ett städomgång som inkluderar att plocka upp eventuellt skräp utvändigt, se till att fogmassa och färg är korrekt avslutade och torka av fönster på utsidan. Ibland är denna fas helt enkelt en del av lättstädningsfasen också – vad som än är mest meningsfullt för ditt projekt.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  function toggleMoment(btn) {
+    const item = btn.closest('.moment-item');
+    const content = item.querySelector('.moment-content');
+    const chevron = btn.querySelector('.moment-chevron');
+    const isOpen = content.style.display === 'block';
+    content.style.display = isOpen ? 'none' : 'block';
+    chevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+  }
+</script>
+
+
+<!-- FOOTER -->
+<footer style="background:#001F62; color:rgba(255,255,255,.75);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <img src="Logo.png" alt="Pro Nordic Städ AB" class="h-10 w-auto" />
+      <p style="color:rgba(255,255,255,.4); font-size:.85rem;">© 2024 Pro Nordic Städ AB. Alla rättigheter förbehållna.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
